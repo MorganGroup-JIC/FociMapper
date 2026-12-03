@@ -1,0 +1,7 @@
+{
+  "default":       {"sphere_radius": 0.1984125, "peak_threshold": 0.4, "xy_res": 0.0396825, "z_res": 0.0909184, "threshold_type": "per-trace", "use_corrected_positions": true,  "screening_distance": 10.0},
+  "uncorrected":   {"sphere_radius": 0.1984125, "peak_threshold": 0.4, "xy_res": 0.0396825, "z_res": 0.0909184, "threshold_type": "per-trace", "use_corrected_positions": false, "screening_distance": 10.0},
+  "per_cell":      {"sphere_radius": 0.1984125, "peak_threshold": 0.4, "xy_res": 0.0396825, "z_res": 0.0909184, "threshold_type": "per-cell",  "use_corrected_positions": true,  "screening_distance": 10.0},
+  "big_sphere":    {"sphere_radius": 0.3,       "peak_threshold": 0.25, "xy_res": 0.0396825, "z_res": 0.0909184, "threshold_type": "per-trace", "use_corrected_positions": true,  "screening_distance": 25.0},
+  "low_threshold": {"sphere_radius": 0.12,      "peak_threshold": 0.1, "xy_res": 0.0396825, "z_res": 0.0909184, "threshold_type": "per-cell",  "use_corrected_positions": true,  "screening_distance": 4.0}
+}

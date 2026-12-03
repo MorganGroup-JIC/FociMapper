@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FociMapper · foci along traced chromosome axes</title>
+<meta name="description" content="Measure HEI10 (or other) foci along SNT-traced chromosome axes in a 3D image stack, in your browser. Files are never uploaded.">
+<meta name="theme-color" content="#101216">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+  /* Colours, type and controls follow SynaptoSnap (MorganGroup-JIC/SynaptoSnap). */
+  :root {
+    --bg: #101216; --panel: #181b21; --well: #13161b; --line: #2a2f38; --text: #e6e8ec;
+    --muted: #8d95a3; --accent: #5ec8a8; --accent-ink: #06231b; --danger: #e5645a; --warn: #e8b04a;
+    --pink: #e0609f; --gold: #e8b04a;
+    --ctl: #22262e; --ctl-hover: #282d37;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  html { color-scheme: dark; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 13px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: grid; grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: 46px minmax(0, 1fr) 28px;
+    grid-template-areas: "top top" "left main" "status status";
+    overflow: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header#top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); min-width: 0; }
+  .brand { font-weight: 600; font-size: 15px; letter-spacing: .02em; margin-right: 6px; white-space: nowrap; display: flex; align-items: center; }
+  .brand b { color: var(--accent); font-weight: 600; }
+  .brand-icon { width: 24px; height: 24px; margin-right: 7px; }
+  .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; flex: none; }
+  .spacer { flex: 1; }
+  .subtitle { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .toplinks { display: flex; gap: 6px; flex: none; }
+
+  aside#left { grid-area: left; background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 10px 14px 24px; min-height: 0; }
+  main#main { grid-area: main; overflow-y: auto; min-height: 0; min-width: 0; padding: 14px 18px 28px; }
+  footer#status { grid-area: status; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+  #statusText { flex: none; }
+  #statusText.err { color: var(--danger); }
+  #statusText.warn { color: var(--warn); }
+  #hoverInfo { color: var(--text); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; min-width: 0; }
+
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 16px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  aside h2:first-child { margin-top: 4px; border-top: none; padding-top: 0; }
+  .row2 { display: grid; grid-template-columns: 138px 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+  .row2 > label { color: var(--muted); font-size: 12px; }
+  .inp { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .unit { color: var(--muted); font-size: 11px; min-width: 40px; }
+  select, button, input[type=number], input[type=text] {
+    font: inherit; color: var(--text); background: var(--ctl); border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; min-width: 0;
+  }
+  input[type=number], input[type=text] { width: 100%; }
+  input[type=number] { padding: 3px 5px; font-variant-numeric: tabular-nums; }
+  input.changed { border-color: rgba(94, 200, 168, .55); }
+  input[type=checkbox] { accent-color: var(--accent); margin: 0 6px 0 0; vertical-align: -2px; }
+  select { width: 100%; }
+  button, a.btn { cursor: pointer; white-space: nowrap; }
+  a.btn { display: inline-block; font-size: 12px; color: var(--text); background: var(--ctl); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; }
+  a.btn:hover { text-decoration: none; border-color: #47505f; background: var(--ctl-hover); }
+  button:hover:not(:disabled) { border-color: #47505f; background: var(--ctl-hover); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
+  button.wide { width: 100%; margin: 8px 0 4px; padding: 7px; }
+  button.small { padding: 1px 7px; font-size: 11.5px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { flex: 1; border: none; border-radius: 0; background: var(--ctl); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  p.desc { color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
+  .hint { color: var(--muted); font-size: 11.5px; margin: -2px 0 6px; }
+  .hint b { color: var(--text); font-weight: 600; }
+  .hint button { margin-left: 4px; }
+
+  .drop { display: block; border: 1px dashed #3a414d; border-radius: 8px; padding: 10px 12px; margin: 6px 0 8px; background: var(--well); cursor: pointer; transition: border-color .15s, background .15s; }
+  .drop:hover, .drop.over { border-color: var(--accent); background: #15201d; }
+  .drop .t { font-weight: 600; font-size: 12.5px; }
+  .drop .s { color: var(--muted); font-size: 11.5px; margin-top: 2px; overflow-wrap: anywhere; }
+  .drop.loaded { border-style: solid; border-color: rgba(94, 200, 168, .45); }
+  .drop.error { border-color: var(--danger); }
+  .drop input { display: none; }
+  body.dragging main#main { outline: 2px dashed var(--accent); outline-offset: -6px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-width: 0; }
+  .stat .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  .stat .v { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat .s { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; min-width: 0; }
+  .panel-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .panel-head h3 { margin: 0; font-size: 12.5px; font-weight: 600; }
+  .panel-head .note { color: var(--muted); font-size: 11.5px; }
+  .panel-head select { width: auto; padding: 2px 6px; font-size: 12px; }
+  .panel-head label { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  #overlayWrap { position: relative; height: min(62vh, 620px); min-height: 300px; background: #0b0c0f; border-radius: 6px; overflow: hidden; cursor: grab; touch-action: none; }
+  #overlayWrap.panning { cursor: grabbing; }
+  #cvOverlay { display: block; width: 100%; height: 100%; }
+  .empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); text-align: center; padding: 20px; }
+  .empty b { color: var(--text); font-size: 14px; }
+  .empty[hidden] { display: none; }
+
+  .traces { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+  .trace { background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 4px; min-width: 0; }
+  .trace .th { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 2px; }
+  .trace .th .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+  .trace .th .n { color: var(--muted); }
+  .trace canvas { display: block; width: 100%; height: 170px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 11.5px; }
+  .legend span { white-space: nowrap; }
+
+  .tablewrap { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 9px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--ctl); color: var(--muted); font-weight: 600; font-size: 11px; text-align: right; }
+  td:first-child, th:first-child { text-align: left; }
+  tr:hover td { background: #1c2027; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .gallery figure { margin: 0; background: #000; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .gallery canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .gallery figcaption { font-size: 11.5px; color: var(--muted); padding: 3px 6px; background: var(--well); }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+  details[open] summary { margin-bottom: 8px; }
+
+  .about { max-width: 780px; font-size: 13.5px; line-height: 1.6; }
+  .about p, .about li { color: #c9ced6; }
+  .about h3 { font-size: 14px; margin: 18px 0 4px; }
+  .about code { background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 12px; }
+
+  @media (max-width: 860px) {
+    html, body { height: auto; }
+    body { display: flex; flex-direction: column; overflow: auto; }
+    header#top { height: 46px; flex: none; position: sticky; top: 0; z-index: 5; }
+    .subtitle, header#top .sep, footer#status > span:last-child { display: none; }
+    aside#left { order: 1; border-right: none; border-bottom: 1px solid var(--line); overflow: visible; }
+    main#main { order: 2; overflow: visible; padding: 12px; }
+    footer#status { order: 3; height: 28px; position: sticky; bottom: 0; }
+    .traces { grid-template-columns: minmax(0, 1fr); }
+    #overlayWrap { height: 60vh; }
+  }
+  @media (max-width: 480px) { .toplinks a:not(.keep) { display: none; } }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="brand"><img class="brand-icon" src="icon.svg" alt="">Foci<b>Mapper</b></div>
+  <span class="sep"></span>
+  <span class="subtitle">Foci along SNT-traced chromosome axes</span>
+  <span class="spacer"></span>
+  <div class="toplinks">
+    <a class="btn" href="#about" id="lnkAbout">How it works</a>
+    <a class="btn" href="https://github.com/MorganGroup-JIC/FociMapper">Source</a>
+    <a class="btn keep" href="https://morgangroup-jic.github.io/">Morgan Group</a>
+  </div>
+</header>
+
+<aside id="left">
+  <h2>Cell</h2>
+  <div class="row2"><label for="cellId" title="Written to the Cell_ID column. Filled in from the image file name unless you type one.">Cell ID</label><input type="text" id="cellId" placeholder="Image_1"></div>
+
+  <h2>Files</h2>
+  <label class="drop" id="dropImage">
+    <input type="file" id="fileImage" accept=".tif,.tiff,image/tiff">
+    <div class="t">Foci image stack</div>
+    <div class="s" id="imageInfo">TIFF stack (e.g. the HEI10 channel). Click, or drop it here.</div>
+  </label>
+  <div class="row2" id="channelRow" hidden><label for="channel">Channel</label><select id="channel"></select></div>
+  <label class="drop" id="dropTraces">
+    <input type="file" id="fileTraces" accept=".traces,.xml,.gz">
+    <div class="t">SNT traces file</div>
+    <div class="s" id="tracesInfo">SNT_Data.traces from Fiji's SNT. Click, or drop it here.</div>
+  </label>
+  <p class="desc">You can also drop both files anywhere on the page. <button class="small" id="btnExample" title="Loads a small synthetic stack and traces made for testing">Try example data</button></p>
+
+  <h2>Options</h2>
+  <div class="row2"><label for="o_sphere_radius" title="Radius of the spheroid around each trace point in which intensity is averaged.">Trace sphere radius</label><div class="inp"><input type="number" id="o_sphere_radius" step="0.01" min="0"><span class="unit">µm</span></div></div>
+  <div class="hint" id="sphereHint"></div>
+  <div class="row2"><label for="o_peak_threshold" title="A peak is called a focus if it is at least this fraction of the way from the trace mean to the brightest peak (per trace), or to the brightest point in the cell (per cell).">Peak relative threshold</label><div class="inp"><input type="number" id="o_peak_threshold" step="0.05" min="0" max="1"><span class="unit"></span></div></div>
+  <div class="row2"><label for="o_xy_res">xy resolution</label><div class="inp"><input type="number" id="o_xy_res" step="0.0001" min="0"><span class="unit">µm/px</span></div></div>
+  <div class="row2"><label for="o_z_res">z resolution</label><div class="inp"><input type="number" id="o_z_res" step="0.0001" min="0"><span class="unit">µm/slice</span></div></div>
+  <div class="hint" id="resHint" hidden></div>
+  <div class="row2"><label title="Per trace: threshold relative to each trace's brightest peak. Per cell: relative to the brightest point over all traces.">Threshold type</label>
+    <div class="seg" id="segThreshold"><button data-v="per-trace">Per trace</button><button data-v="per-cell">Per cell</button></div></div>
+  <div class="row2"><label for="o_screening_distance" title="A peak with a brighter peak (on any trace) closer than this, in voxels, is screened out: it is probably light from a focus on a nearby axis.">Screening distance</label><div class="inp"><input type="number" id="o_screening_distance" step="1" min="0"><span class="unit">voxels</span></div></div>
+  <div class="row2"><label for="o_use_corrected_positions" title="On: focus positions are the measured distance along the traced path. Off: index along the path scaled to the SNT length, assuming equal steps.">Correct foci positions</label><div><input type="checkbox" id="o_use_corrected_positions"><span class="hint">measured along path</span></div></div>
+  <button class="wide" id="btnDefaults">Reset options</button>
+  <button class="primary wide" id="btnProcess" disabled>Process</button>
+  <p class="desc">Everything runs in your browser; files are never uploaded.</p>
+</aside>
+
+<main id="main">
+  <div class="cards" id="cards"></div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h3>Overlaid paths</h3><span class="note">max projection · scroll to zoom, drag to pan, double-click to fit</span>
+      <span class="spacer"></span>
+      <label><input type="checkbox" id="chkLabels" checked>Trace numbers</label>
+      <label><input type="checkbox" id="chkDir">Path direction</label>
+      <label><input type="checkbox" id="chkPeaks">All peaks</label>
+      <select id="contrast" title="Display contrast of the max projection">
+        <option value="auto">Auto contrast</option>
+        <option value="full">Full range (as MeioQuant)</option>
+      </select>
+      <button class="small" id="btnPng" disabled>Save PNG</button>
+    </div>
+    <div id="overlayWrap">
+      <canvas id="cvOverlay"></canvas>
+      <div class="empty" id="overlayEmpty"><b>Load a foci image stack and its SNT traces</b><span>Drop the files on the page, or use the panel on the left.</span></div>
+    </div>
+    <div class="legend" style="margin-top:6px">
+      <span>✚ focus (in trace colour)</span><span style="color:#9aa3ad">— screened peak, joined to the brighter peak that screens it</span><span id="legPeaks" hidden>○ peak below threshold</span>
+    </div>
+  </section>
+
+  <section class="panel" id="secTraces" hidden>
+    <div class="panel-head"><h3>Foci intensity traces</h3><span class="note">mean intensity in the sphere along each trace; hover to find a point on the overlay</span></div>
+    <div class="legend" style="margin-bottom:8px"><span style="color:var(--text)">✕ focus</span><span>● screened peak</span><span style="color:var(--pink)">┄ focus threshold</span></div>
+    <div class="traces" id="traces"></div>
+  </section>
+
+  <section class="panel" id="secTable" hidden>
+    <div class="panel-head"><h3>Detected peak data</h3><span class="note" id="tableNote"></span><span class="spacer"></span>
+      <button class="small primary" id="btnCsv">Download CSV</button></div>
+    <div class="tablewrap"><table id="table"></table></div>
+  </section>
+
+  <section class="panel" id="secSession" hidden>
+    <div class="panel-head"><h3>All cells this session</h3><span class="note">re-processing a Cell ID replaces its rows</span><span class="spacer"></span>
+      <button class="small" id="btnClearSession">Clear</button><button class="small primary" id="btnCsvAll">Download combined CSV</button></div>
+    <div class="tablewrap" style="max-height:220px"><table id="sessionTable"></table></div>
+  </section>
+
+  <section class="panel" id="secGallery" hidden>
+    <details><summary>Traced paths: point order along each trace (green = start, red = end)</summary>
+      <div class="gallery" id="gallery"></div></details>
+  </section>
+
+  <section class="panel about" id="about">
+    <div class="panel-head"><h3>How it works</h3></div>
+    <p>FociMapper is a browser version of MeioQuant (<a href="https://github.com/jfozard/test_path_analysis">jfozard/test_path_analysis</a>, <a href="https://huggingface.co/spaces/JFoz/test_path_analysis">Hugging Face Space</a>) by John Fozard. It gives the same numbers as the Python code, but runs on your computer, so there is nothing to install and no data leaves it.</p>
+    <ol>
+      <li><b>Inputs.</b> A 3D TIFF stack of the foci channel (e.g. HEI10), and the chromosome-axis traces saved by Fiji's SNT (<code>.traces</code>, gzipped or plain XML), traced on the same image. Multi-channel ImageJ stacks are fine: choose the channel.</li>
+      <li><b>Intensity along each trace.</b> At every point of every trace, the mean intensity is taken inside a spheroid of the given radius (in xy; scaled by the z/xy resolution ratio in z), using only voxels inside the image.</li>
+      <li><b>Peaks.</b> Each trace's intensity is normalised (mean 0, s.d. 1) and peaks are found as in <code>scipy.signal.find_peaks</code> with a minimum separation of 5 points and a prominence of 0.5 s.d. The ends of the trace can be peaks.</li>
+      <li><b>Screening.</b> A peak with a brighter peak (on any trace) within the screening distance, in voxels, is removed: it is probably light from a focus on a nearby axis. Screened peaks that would otherwise have passed the threshold are shown in grey.</li>
+      <li><b>Foci.</b> <i>Per trace</i>: a peak is a focus if its height above the trace mean is at least the threshold times that of the trace's brightest peak. <i>Per cell</i>: if its height above its trace's mean is more than the threshold times the largest such height anywhere in the cell.</li>
+      <li><b>Output.</b> One row per trace: SNT and measured trace lengths, median intensity (background estimate) and, for each focus, its position along the trace (µm), its absolute intensity, and its relative intensity: (absolute − trace median) divided by the mean of that quantity over all foci in the cell. The CSV has the same columns and layout as MeioQuant's.</li>
+    </ol>
+    <h3>Differences from MeioQuant</h3>
+    <ul>
+      <li>The Cell ID is filled in from the image file name if you leave it blank, and every cell you process is collected into one combined CSV.</li>
+      <li>The overlay can be zoomed and shown with auto contrast; “Full range” matches MeioQuant's scaling. The traced-path images are drawn the right way round for non-square images (MeioQuant transposes their size).</li>
+      <li>Checked against the Python code on synthetic data with five option sets: identical CSVs (one differed only in the 16th significant digit). The test scripts are in <code>webtests/</code> in the repository.</li>
+    </ul>
+  </section>
+</main>
+
+<footer id="status">
+  <span id="statusText">Ready</span>
+  <span id="hoverInfo"></span>
+  <span>Runs locally · files are never uploaded</span>
+</footer>
+
+<script src="js/tiff.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/plots.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
