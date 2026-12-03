@@ -446,7 +446,7 @@
     const f = P.frame(ctx, w, h, { x: [0, pos[pos.length - 1] || 1], y: [lo - pad, hi + pad], xlabel: 'Distance from start (µm)', ylabel: 'Intensity', left: 54 });
     cv._frame = f;
     if (thr !== null && Number.isFinite(thr)) {
-      ctx.setLineDash([3, 4]); ctx.strokeStyle = COL.pink; ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = COL.accent; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(f.box.l, f.Y(thr)); ctx.lineTo(f.box.r, f.Y(thr)); ctx.stroke(); ctx.setLineDash([]);
     }
     ctx.strokeStyle = colDisp(t); ctx.lineWidth = 1.5;

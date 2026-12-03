@@ -13,8 +13,8 @@
      Merriweather Bold / Heavy Italic for headings, Lato Light / Regular for text (fonts/). */
   :root {
     --bg: #101216; --panel: #181b21; --well: #13161b; --line: #2a2f38; --text: #e6e8ec;
-    --muted: #8d95a3; --accent: #5ec8a8; --accent-ink: #06231b; --danger: #e5645a; --warn: #e8b04a;
-    --pink: #e0609f; --gold: #e8b04a;
+    --muted: #8d95a3; --accent: #b9c0d9; --accent-ink: #003976; --danger: #e5645a; --warn: #e8b04a;
+    --accent-2: #6e80ad; --navy: #003976; --gold: #e8b04a; /* JIC logo blues; gold marks crossovers/foci */
     --ctl: #22262e; --ctl-hover: #282d37;
     --head: "Merriweather", Georgia, "Times New Roman", serif;
     --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -62,7 +62,7 @@
   }
   input[type=number], input[type=text] { width: 100%; }
   input[type=number] { padding: 3px 5px; font-variant-numeric: tabular-nums; }
-  input.changed { border-color: rgba(94, 200, 168, .55); }
+  input.changed { border-color: rgba(185, 192, 217, .6); }
   input[type=checkbox] { accent-color: var(--accent); margin: 0 6px 0 0; vertical-align: -2px; }
   select { width: 100%; }
   button, a.btn { cursor: pointer; white-space: nowrap; }
@@ -84,10 +84,10 @@
   .hint button { margin-left: 4px; }
 
   .drop { display: block; border: 1px dashed #3a414d; border-radius: 8px; padding: 10px 12px; margin: 6px 0 8px; background: var(--well); cursor: pointer; transition: border-color .15s, background .15s; }
-  .drop:hover, .drop.over { border-color: var(--accent); background: #15201d; }
+  .drop:hover, .drop.over { border-color: var(--accent); background: #111a2a; }
   .drop .t { font-family: var(--head); font-weight: 700; font-size: 12.5px; }
   .drop .s { color: var(--muted); font-size: 11.5px; margin-top: 2px; overflow-wrap: anywhere; }
-  .drop.loaded { border-style: solid; border-color: rgba(94, 200, 168, .45); }
+  .drop.loaded { border-style: solid; border-color: rgba(110, 128, 173, .8); }
   .drop.error { border-color: var(--danger); }
   .drop input { display: none; }
   body.dragging main#main { outline: 2px dashed var(--accent); outline-offset: -6px; }
@@ -229,7 +229,7 @@
 
   <section class="panel" id="secTraces" hidden>
     <div class="panel-head"><h3>Foci intensity traces</h3><span class="note">mean intensity in the sphere along each trace; hover to find a point on the overlay</span></div>
-    <div class="legend" style="margin-bottom:8px"><span style="color:var(--text)">✕ focus</span><span>● screened peak</span><span style="color:var(--pink)">┄ focus threshold</span></div>
+    <div class="legend" style="margin-bottom:8px"><span style="color:var(--text)">✕ focus</span><span>● screened peak</span><span style="color:var(--accent)">┄ focus threshold</span></div>
     <div class="traces" id="traces"></div>
   </section>
 
