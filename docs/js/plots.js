@@ -6,7 +6,7 @@
     bg: '#101216', panel: '#181b21', well: '#13161b', line: '#2a2f38', grid: 'rgba(255,255,255,0.05)',
     text: '#e6e8ec', muted: '#8d95a3', accent: '#5ec8a8', pink: '#e0609f', gold: '#e8b04a', ri: '#b9c6d3',
   };
-  const FONT = '11px "Segoe UI", system-ui, -apple-system, sans-serif';
+  const FONT = '11px Lato, "Segoe UI", system-ui, -apple-system, sans-serif';
 
   // Size the backing store to the element and the device pixel ratio; returns a cleared context in CSS pixels.
   function prep(canvas) {

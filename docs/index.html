@@ -7,13 +7,17 @@
 <meta name="description" content="Measure HEI10 (or other) foci along SNT-traced chromosome axes in a 3D image stack, in your browser. Files are never uploaded.">
 <meta name="theme-color" content="#101216">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  /* Colours, type and controls follow SynaptoSnap (MorganGroup-JIC/SynaptoSnap). */
+  /* Colours and controls follow SynaptoSnap (MorganGroup-JIC/SynaptoSnap). Type follows JIC:
+     Merriweather Bold / Heavy Italic for headings, Lato Light / Regular for text (fonts/). */
   :root {
     --bg: #101216; --panel: #181b21; --well: #13161b; --line: #2a2f38; --text: #e6e8ec;
     --muted: #8d95a3; --accent: #5ec8a8; --accent-ink: #06231b; --danger: #e5645a; --warn: #e8b04a;
     --pink: #e0609f; --gold: #e8b04a;
     --ctl: #22262e; --ctl-hover: #282d37;
+    --head: "Merriweather", Georgia, "Times New Roman", serif;
+    --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -21,7 +25,8 @@
   html { color-scheme: dark; }
   body {
     background: var(--bg); color: var(--text);
-    font: 13px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif;
+    font: 400 13.5px/1.45 var(--body);
+    font-synthesis: style; /* never fake bold */
     display: grid; grid-template-columns: 320px minmax(0, 1fr); grid-template-rows: 46px minmax(0, 1fr) 28px;
     grid-template-areas: "top top" "left main" "status status";
     overflow: hidden;
@@ -30,8 +35,8 @@
   a:hover { text-decoration: underline; }
 
   header#top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); min-width: 0; }
-  .brand { font-weight: 600; font-size: 15px; letter-spacing: .02em; margin-right: 6px; white-space: nowrap; display: flex; align-items: center; }
-  .brand b { color: var(--accent); font-weight: 600; }
+  .brand { font-family: var(--head); font-weight: 700; font-size: 15px; letter-spacing: .01em; margin-right: 6px; white-space: nowrap; display: flex; align-items: center; }
+  .brand b { color: var(--accent); font-weight: 900; font-style: italic; }
   .brand-icon { width: 24px; height: 24px; margin-right: 7px; }
   .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; flex: none; }
   .spacer { flex: 1; }
@@ -46,7 +51,7 @@
   #statusText.warn { color: var(--warn); }
   #hoverInfo { color: var(--text); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; min-width: 0; }
 
-  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 16px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 16px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 6px; font-weight: 400; }
   aside h2:first-child { margin-top: 4px; border-top: none; padding-top: 0; }
   .row2 { display: grid; grid-template-columns: 138px 1fr; gap: 8px; align-items: center; margin: 6px 0; }
   .row2 > label { color: var(--muted); font-size: 12px; }
@@ -65,22 +70,22 @@
   a.btn:hover { text-decoration: none; border-color: #47505f; background: var(--ctl-hover); }
   button:hover:not(:disabled) { border-color: #47505f; background: var(--ctl-hover); }
   button:disabled { opacity: .45; cursor: default; }
-  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 400; }
   button.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
   button.wide { width: 100%; margin: 8px 0 4px; padding: 7px; }
   button.small { padding: 1px 7px; font-size: 11.5px; }
   .seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
   .seg button { flex: 1; border: none; border-radius: 0; background: var(--ctl); }
   .seg button + button { border-left: 1px solid var(--line); }
-  .seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 400; }
   p.desc { color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
   .hint { color: var(--muted); font-size: 11.5px; margin: -2px 0 6px; }
-  .hint b { color: var(--text); font-weight: 600; }
+  .hint b { color: var(--text); font-weight: 400; }
   .hint button { margin-left: 4px; }
 
   .drop { display: block; border: 1px dashed #3a414d; border-radius: 8px; padding: 10px 12px; margin: 6px 0 8px; background: var(--well); cursor: pointer; transition: border-color .15s, background .15s; }
   .drop:hover, .drop.over { border-color: var(--accent); background: #15201d; }
-  .drop .t { font-weight: 600; font-size: 12.5px; }
+  .drop .t { font-family: var(--head); font-weight: 700; font-size: 12.5px; }
   .drop .s { color: var(--muted); font-size: 11.5px; margin-top: 2px; overflow-wrap: anywhere; }
   .drop.loaded { border-style: solid; border-color: rgba(94, 200, 168, .45); }
   .drop.error { border-color: var(--danger); }
@@ -90,12 +95,12 @@
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-width: 0; }
   .stat .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
-  .stat .v { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat .v { font-family: var(--head); font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .stat .s { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; min-width: 0; }
   .panel-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-  .panel-head h3 { margin: 0; font-size: 12.5px; font-weight: 600; }
+  .panel-head h3 { margin: 0; font-family: var(--head); font-size: 13px; font-weight: 700; }
   .panel-head .note { color: var(--muted); font-size: 11.5px; }
   .panel-head select { width: auto; padding: 2px 6px; font-size: 12px; }
   .panel-head label { color: var(--muted); font-size: 12px; white-space: nowrap; }
@@ -103,7 +108,7 @@
   #overlayWrap.panning { cursor: grabbing; }
   #cvOverlay { display: block; width: 100%; height: 100%; }
   .empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); text-align: center; padding: 20px; }
-  .empty b { color: var(--text); font-size: 14px; }
+  .empty b { color: var(--text); font-family: var(--head); font-weight: 700; font-size: 14px; }
   .empty[hidden] { display: none; }
 
   .traces { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
@@ -118,7 +123,7 @@
   .tablewrap { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 6px; }
   table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
   th, td { padding: 4px 9px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-  th { position: sticky; top: 0; background: var(--ctl); color: var(--muted); font-weight: 600; font-size: 11px; text-align: right; }
+  th { position: sticky; top: 0; background: var(--ctl); color: var(--muted); font-weight: 400; font-size: 11px; text-align: right; }
   td:first-child, th:first-child { text-align: left; }
   tr:hover td { background: #1c2027; }
 
@@ -131,7 +136,7 @@
 
   .about { max-width: 780px; font-size: 13.5px; line-height: 1.6; }
   .about p, .about li { color: #c9ced6; }
-  .about h3 { font-size: 14px; margin: 18px 0 4px; }
+  .about h3 { font-family: var(--head); font-weight: 700; font-size: 14px; margin: 18px 0 4px; }
   .about code { background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 12px; }
 
   @media (max-width: 860px) {
@@ -146,6 +151,7 @@
     #overlayWrap { height: 60vh; }
   }
   @media (max-width: 480px) { .toplinks a:not(.keep) { display: none; } }
+  .about li > b, .trace .th b { font-family: var(--head); font-weight: 700; }
 </style>
 </head>
 <body>

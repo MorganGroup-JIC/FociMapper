@@ -340,7 +340,7 @@
       }));
     }
     if ($('#chkLabels').checked) {
-      ctx.font = '600 12px "Segoe UI", system-ui, sans-serif'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
+      ctx.font = '700 12px Merriweather, Georgia, serif'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
       paths.forEach((p, t) => {
         if (!p.length) return;
         const x = sx(p[0][0]) + 3, y = sy(p[0][1]) - 3;
@@ -637,4 +637,6 @@
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { drawOverlay(); if (result) result.paths.forEach((_, t) => drawTrace(t)); }, 60); }).observe($('#main'));
   renderCards();
   drawOverlay();
+  // Canvas text uses the web fonts: redraw once they have loaded.
+  if (document.fonts) document.fonts.ready.then(() => { drawOverlay(); if (result) result.paths.forEach((_, t) => drawTrace(t)); });
 })();
