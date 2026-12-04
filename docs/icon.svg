@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <title>FociMapper</title>
-  <!-- A focus on a traced axis, marked by a pin. JIC palette: Pantone 432 grey, 563 teal, 5415 slate, 117 gold -->
+  <!-- A focus on a traced axis, marked by a pin. JIC palette: Pantone 432 grey, 5415 steel blue, 117 gold -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4d555b"/>
@@ -10,11 +10,11 @@
   <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)"/>
   <rect x="9" y="9" width="238" height="238" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
   <!-- traced axis; passes through (127, 160) -->
-  <path d="M40 196 C100 210 120 120 216 150" fill="none" stroke="#6982a7" stroke-opacity=".45" stroke-width="44" stroke-linecap="round"/>
-  <path d="M40 196 C100 210 120 120 216 150" fill="none" stroke="#6982a7" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <path d="M40 196 C100 210 120 120 216 150" fill="none" stroke="#6982a7" stroke-opacity=".5" stroke-width="44" stroke-linecap="round"/>
+  <path d="M40 196 C100 210 120 120 216 150" fill="none" stroke="#9fb1cc" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 14"/>
   <!-- the focus, on the axis directly under the pin's tip -->
   <circle cx="127" cy="160" r="15" fill="#debb1d"/>
   <!-- pin, tip resting on the focus -->
-  <path d="M128 146 C128 146 86 100 86 68 A42 42 0 0 1 170 68 C170 100 128 146 128 146 Z" fill="#77c3b9" stroke="#2c3236" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="128" cy="68" r="16" fill="#2c3236"/>
+  <path d="M128 146 C128 146 86 100 86 68 A42 42 0 0 1 170 68 C170 100 128 146 128 146 Z" fill="#6982a7" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="128" cy="68" r="15" fill="#ffffff"/>
 </svg>

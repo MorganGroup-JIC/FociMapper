@@ -4,7 +4,7 @@
 
   const COL = {
     bg: '#101216', panel: '#181b21', well: '#13161b', line: '#2a2f38', grid: 'rgba(255,255,255,0.05)',
-    text: '#e6e8ec', muted: '#8d95a3', accent: '#77c3b9', accent2: '#6982a7', gold: '#debb1d', coral: '#ec585b', sage: '#70a585', grey: '#4d555b', ri: '#b9c6d3',
+    text: '#e6e8ec', muted: '#8d95a3', accent: '#6982a7', accent2: '#6982a7', teal: '#77c3b9', gold: '#debb1d', coral: '#ec585b', sage: '#70a585', grey: '#4d555b', ri: '#b9c6d3',
   };
   const FONT = '11px Lato, "Segoe UI", system-ui, -apple-system, sans-serif';
 

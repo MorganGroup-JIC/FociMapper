@@ -13,9 +13,9 @@
      Merriweather Bold / Heavy Italic for headings, Lato Light / Regular for text (fonts/). */
   :root {
     --bg: #101216; --panel: #181b21; --well: #13161b; --line: #2a2f38; --text: #e6e8ec;
-    --muted: #8d95a3; --accent: #77c3b9; --accent-ink: #101216; --danger: #ec585b; --warn: #debb1d;
-    --accent-2: #6982a7; --gold: #debb1d; --coral: #ec585b; --sage: #70a585; --grey: #4d555b;
-    /* JIC palette: Pantone 563 teal, 5415 slate, 117 gold (crossovers/foci), 710 coral, 556 sage, 432 grey */
+    --muted: #8d95a3; --accent: #6982a7; --accent-ink: #ffffff; --danger: #ec585b; --warn: #debb1d;
+    --gold: #debb1d; --coral: #ec585b; --sage: #70a585; --teal: #77c3b9; --grey: #4d555b;
+    /* JIC palette: Pantone 5415 steel blue (accent), 117 gold (crossovers/foci), 710 coral, 556 sage, 563 teal, 432 grey */
     --ctl: #22262e; --ctl-hover: #282d37;
     --head: "Merriweather", Georgia, "Times New Roman", serif;
     --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -63,7 +63,7 @@
   }
   input[type=number], input[type=text] { width: 100%; }
   input[type=number] { padding: 3px 5px; font-variant-numeric: tabular-nums; }
-  input.changed { border-color: rgba(119, 195, 185, .55); }
+  input.changed { border-color: rgba(105, 130, 167, .8); }
   input[type=checkbox] { accent-color: var(--accent); margin: 0 6px 0 0; vertical-align: -2px; }
   select { width: 100%; }
   button, a.btn { cursor: pointer; white-space: nowrap; }
@@ -85,10 +85,10 @@
   .hint button { margin-left: 4px; }
 
   .drop { display: block; border: 1px dashed #3a414d; border-radius: 8px; padding: 10px 12px; margin: 6px 0 8px; background: var(--well); cursor: pointer; transition: border-color .15s, background .15s; }
-  .drop:hover, .drop.over { border-color: var(--accent); background: #13201f; }
+  .drop:hover, .drop.over { border-color: var(--accent); background: #151b25; }
   .drop .t { font-family: var(--head); font-weight: 700; font-size: 12.5px; }
   .drop .s { color: var(--muted); font-size: 11.5px; margin-top: 2px; overflow-wrap: anywhere; }
-  .drop.loaded { border-style: solid; border-color: rgba(119, 195, 185, .5); }
+  .drop.loaded { border-style: solid; border-color: rgba(105, 130, 167, .7); }
   .drop.error { border-color: var(--danger); }
   .drop input { display: none; }
   body.dragging main#main { outline: 2px dashed var(--accent); outline-offset: -6px; }
