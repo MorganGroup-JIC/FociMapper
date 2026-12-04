@@ -42,10 +42,13 @@
     }
     return out;
   }
+  // Tick labels: thousands written out ("12,000"), exponents only for very large or tiny values.
+  // (Exponents with no decimals made neighbouring ticks such as 10,000 and 12,000 both read "1e4".)
   function fmt(v) {
     if (v === 0) return '0';
     const a = Math.abs(v);
-    if (a >= 1e4 || a < 1e-2) return v.toExponential(0).replace('e+', 'e');
+    if (a >= 1e7 || a < 1e-3) return v.toExponential(1).replace('e+', 'e').replace('.0e', 'e');
+    if (a >= 1000) return Math.round(v).toLocaleString('en-GB');
     return String(+v.toPrecision(3));
   }
 
