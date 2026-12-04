@@ -10,14 +10,14 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   /* Colours and controls follow SynaptoSnap (MorganGroup-JIC/SynaptoSnap). Type follows JIC:
-     Merriweather Bold / Heavy Italic for headings, Lato Light / Regular for text (fonts/). */
+     Lato throughout, as on jic.ac.uk: Bold for headings, Light / Regular for text (fonts/). */
   :root {
     --bg: #101216; --panel: #181b21; --well: #13161b; --line: #2a2f38; --text: #e6e8ec;
     --muted: #8d95a3; --accent: #6982a7; --accent-ink: #ffffff; --danger: #ec585b; --warn: #debb1d;
     --gold: #debb1d; --coral: #ec585b; --sage: #70a585; --teal: #77c3b9; --grey: #4d555b;
     /* JIC palette: Pantone 5415 steel blue (accent), 117 gold (crossovers/foci), 710 coral, 556 sage, 563 teal, 432 grey */
     --ctl: #22262e; --ctl-hover: #282d37;
-    --head: "Merriweather", Georgia, "Times New Roman", serif;
+    --head: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
     --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
@@ -37,7 +37,7 @@
 
   header#top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); min-width: 0; }
   .brand { font-family: var(--head); font-weight: 700; font-size: 15px; letter-spacing: .01em; margin-right: 6px; white-space: nowrap; display: flex; align-items: center; }
-  .brand b { color: var(--accent); font-weight: 900; font-style: italic; }
+  .brand b { color: var(--accent); font-weight: 700; }
   .brand-icon { width: 24px; height: 24px; margin-right: 7px; }
   .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; flex: none; }
   .spacer { flex: 1; }

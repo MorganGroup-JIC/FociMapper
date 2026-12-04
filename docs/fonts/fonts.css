@@ -1,6 +1,5 @@
-/* JIC typefaces. Headlines: Merriweather Bold and Heavy Italic. Body: Lato Light and Regular.
-   Both SIL Open Font License 1.1 (see OFL-Merriweather.txt and OFL-Lato.txt); latin subset from Google Fonts. */
+/* JIC web typeface: Lato (as on jic.ac.uk). Headings: Bold. Body: Light and Regular.
+   SIL Open Font License 1.1 (see OFL-Lato.txt); latin subset from Google Fonts. */
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 300; font-display: swap; src: url(lato-300.woff2) format('woff2'); }
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url(lato-400.woff2) format('woff2'); }
-@font-face { font-family: 'Merriweather'; font-style: normal; font-weight: 700; font-display: swap; src: url(merriweather-700.woff2) format('woff2'); }
-@font-face { font-family: 'Merriweather'; font-style: italic; font-weight: 900; font-display: swap; src: url(merriweather-900-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url(lato-700.woff2) format('woff2'); }
