@@ -340,7 +340,7 @@
       }));
     }
     if ($('#chkLabels').checked) {
-      ctx.font = '700 12px Merriweather, Georgia, serif'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
+      ctx.font = '700 12px Lato, "Segoe UI", sans-serif'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
       paths.forEach((p, t) => {
         if (!p.length) return;
         const x = sx(p[0][0]) + 3, y = sy(p[0][1]) - 3;
