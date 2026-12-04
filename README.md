@@ -10,7 +10,7 @@ Everything runs in your web browser, on your own computer: there is nothing to i
 
 *Screenshots show real data from the Morgan Group: a full 3D-SIM HEI10 field (2048 × 2048 pixels, 112 slices) with the five chromosome axes of one nucleus traced in SNT. The overlay is zoomed in on that nucleus.*
 
-This is the Morgan Group's browser version of MeioQuant ([jfozard/test_path_analysis](https://github.com/jfozard/test_path_analysis), by John Fozard). It gives the same results as the original Python code; see [Checking the port](#checking-the-port).
+FociMapper was first written in Python by John Fozard ([jfozard/test_path_analysis](https://github.com/jfozard/test_path_analysis)). This browser version from the Morgan Group gives the same results as the Python code (see [Checking the port](#checking-the-port)).
 
 ## Quick start
 
@@ -40,7 +40,7 @@ This is the Morgan Group's browser version of MeioQuant ([jfozard/test_path_anal
 
 ## Options
 
-The defaults are MeioQuant's. When you change an option after processing, the results update straight away.
+The defaults are the same as in the original Python version. When you change an option after processing, the results update straight away.
 
 | Option | Default | What it does |
 |---|---|---|
@@ -50,14 +50,14 @@ The defaults are MeioQuant's. When you change an option after processing, the re
 | z resolution | 0.0909184 µm/slice | Spacing between slices. |
 | Threshold type | Per trace | *Per trace*: each axis is thresholded against its own brightest peak. *Per cell*: against the brightest point over all axes. |
 | Screening distance | 10 voxels | A peak with a brighter peak (on any trace) closer than this is ignored. It is probably light from a focus on a neighbouring axis. |
-| Correct foci positions | on | On: positions are the distance measured along the traced path. Off: point index scaled to the SNT trace length, as in older MeioQuant output. |
+| Correct foci positions | on | On: positions are the distance measured along the traced path. Off: point index scaled to the SNT trace length, as in output from older Python versions. |
 
 ## Reading the results
 
 **Overlaid paths.** The traces are drawn on the maximum projection of the stack, numbered as in the CSV, and each focus is marked with a cross in its trace's colour. Where a peak was screened out by a brighter one nearby, a grey line joins the two.
 
 - **Navigate:** scroll to zoom, drag to pan, double-click to fit.
-- **Contrast:** *Auto contrast* stretches the display; *Full range* scales it the way MeioQuant does.
+- **Contrast:** *Auto contrast* stretches the display; *Full range* scales it the way the original Python version does.
 - **Extra marks:** *Path direction* colours each trace from green (start) to red (end), and *All peaks* also circles peaks below the threshold.
 - **Save PNG:** saves the overlay at the image's own resolution.
 
@@ -71,7 +71,7 @@ The defaults are MeioQuant's. When you change an option after processing, the re
 
 ![Intensity plots for the five traces, with foci (✕), one screened peak (●) on trace 4, and each trace's threshold](screenshots/intensity-traces.png)
 
-**Detected peak data.** One row per trace, the same columns as MeioQuant's CSV. The table scrolls sideways to show every focus; here it is scrolled to the foci columns:
+**Detected peak data.** One row per trace, the same columns as the Python version's CSV. The table scrolls sideways to show every focus; here it is scrolled to the foci columns:
 
 ![The results table scrolled to the foci columns: foci per trace, then each focus's position and absolute and relative intensity](screenshots/results-table.png)
 
@@ -132,7 +132,7 @@ The five option sets cover per-trace and per-cell thresholds, corrected and unco
 
 ---
 
-# Gradio tool for quantifying foci on meiotic chromosomes (original README)
+# Gradio tool for quantifying foci on meiotic chromosomes (original README, for the Python version)
 
 ## Local Use (Python)
 
@@ -163,12 +163,12 @@ cd test_path_analysis
 
 Build
 ```
-docker build -t meioquant .
+docker build -t focimapper .
 ```
 
 Run
 ```
-docker run -dp 127.0.0.1:7860:7860 meioquant
+docker run -dp 127.0.0.1:7860:7860 focimapper
 ```
 
 Browse to http://127.0.0.1:7860

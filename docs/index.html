@@ -213,9 +213,9 @@
       <label><input type="checkbox" id="chkLabels" checked>Trace numbers</label>
       <label><input type="checkbox" id="chkDir">Path direction</label>
       <label><input type="checkbox" id="chkPeaks">All peaks</label>
-      <select id="contrast" title="Display contrast of the max projection">
+      <select id="contrast" title="Display contrast of the max projection. Full range scales it as the original Python version does.">
         <option value="auto">Auto contrast</option>
-        <option value="full">Full range (as MeioQuant)</option>
+        <option value="full">Full range (as the original)</option>
       </select>
       <button class="small" id="btnPng" disabled>Save PNG</button>
     </div>
@@ -253,19 +253,19 @@
 
   <section class="panel about" id="about">
     <div class="panel-head"><h3>How it works</h3></div>
-    <p>FociMapper is a browser version of MeioQuant (<a href="https://github.com/jfozard/test_path_analysis">jfozard/test_path_analysis</a>, <a href="https://huggingface.co/spaces/JFoz/test_path_analysis">Hugging Face Space</a>) by John Fozard. It gives the same numbers as the Python code, but runs on your computer, so there is nothing to install and no data leaves it.</p>
+    <p>FociMapper was first written in Python by John Fozard (<a href="https://github.com/jfozard/test_path_analysis">jfozard/test_path_analysis</a>, <a href="https://huggingface.co/spaces/JFoz/test_path_analysis">Hugging Face Space</a>). This browser version gives the same numbers as the Python code, but runs on your computer, so there is nothing to install and no data leaves it.</p>
     <ol>
       <li><b>Inputs.</b> A 3D TIFF stack of the foci channel (e.g. HEI10), and the chromosome-axis traces saved by Fiji's SNT (<code>.traces</code>, gzipped or plain XML), traced on the same image. Multi-channel ImageJ stacks are fine: choose the channel.</li>
       <li><b>Intensity along each trace.</b> At every point of every trace, the mean intensity is taken inside a spheroid of the given radius (in xy; scaled by the z/xy resolution ratio in z), using only voxels inside the image.</li>
       <li><b>Peaks.</b> Each trace's intensity is normalised (mean 0, s.d. 1) and peaks are found as in <code>scipy.signal.find_peaks</code> with a minimum separation of 5 points and a prominence of 0.5 s.d. The ends of the trace can be peaks.</li>
       <li><b>Screening.</b> A peak with a brighter peak (on any trace) within the screening distance, in voxels, is removed: it is probably light from a focus on a nearby axis. Screened peaks that would otherwise have passed the threshold are shown in grey.</li>
       <li><b>Foci.</b> <i>Per trace</i>: a peak is a focus if its height above the trace mean is at least the threshold times that of the trace's brightest peak. <i>Per cell</i>: if its height above its trace's mean is more than the threshold times the largest such height anywhere in the cell.</li>
-      <li><b>Output.</b> One row per trace: SNT and measured trace lengths, median intensity (background estimate) and, for each focus, its position along the trace (µm), its absolute intensity, and its relative intensity: (absolute − trace median) divided by the mean of that quantity over all foci in the cell. The CSV has the same columns and layout as MeioQuant's.</li>
+      <li><b>Output.</b> One row per trace: SNT and measured trace lengths, median intensity (background estimate) and, for each focus, its position along the trace (µm), its absolute intensity, and its relative intensity: (absolute − trace median) divided by the mean of that quantity over all foci in the cell. The CSV has the same columns and layout as the Python version's.</li>
     </ol>
-    <h3>Differences from MeioQuant</h3>
+    <h3>Differences from the Python version</h3>
     <ul>
       <li>The Cell ID is filled in from the image file name if you leave it blank, and every cell you process is collected into one combined CSV.</li>
-      <li>The overlay can be zoomed and shown with auto contrast; “Full range” matches MeioQuant's scaling. The traced-path images are drawn the right way round for non-square images (MeioQuant transposes their size).</li>
+      <li>The overlay can be zoomed and shown with auto contrast; “Full range” matches the Python version's scaling. The traced-path images are drawn the right way round for non-square images (the Python version transposes their size).</li>
       <li>Checked against the Python code on synthetic data with five option sets: identical CSVs (one differed only in the 16th significant digit). The test scripts are in <code>webtests/</code> in the repository.</li>
     </ul>
   </section>
