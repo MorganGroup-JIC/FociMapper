@@ -67,6 +67,10 @@
     const xt = o.xticks || ticks(o.x[0], o.x[1], Math.max(2, Math.floor((box.r - box.l) / 70)));
     const yt = o.yticks || (o.ylog ? logTicks(o.y[0], o.y[1]) : ticks(o.y[0], o.y[1], Math.max(2, Math.floor((box.b - box.t) / 36))));
     const xf = o.xfmt || fmt, yf = o.yfmt || fmt;
+    // Widen the left margin to fit the y labels, so they never run into the axis title
+    ctx.font = FONT;
+    const need = Math.ceil(Math.max(0, ...yt.map(v => ctx.measureText(yf(v)).width))) + 26;
+    if (need > box.l) box.l = need;
 
     ctx.lineWidth = 1;
     ctx.strokeStyle = COL.grid;
