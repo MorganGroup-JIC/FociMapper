@@ -16,7 +16,7 @@
   const view = { scale: 1, ox: 0, oy: 0 };
   let mipCanvas = null;
 
-  // Trace colours: MeioQuant's col_map, lightened a little for the dark display.
+  // Trace colours: the Python version's col_map, lightened a little for the dark display.
   const colExact = (i) => A.COL_MAP[i % A.COL_MAP.length];
   const colDisp = (i) => { const c = colExact(i); return `rgb(${c.map(v => Math.round(v + (255 - v) * 0.22)).join(',')})`; };
 

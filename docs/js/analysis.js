@@ -1,6 +1,7 @@
 /*
  * FociMapper analysis: a JavaScript port of path_analysis/analyse.py and
- * path_analysis/data_preprocess.py (MeioQuant, https://huggingface.co/spaces/JFoz/test_path_analysis).
+ * path_analysis/data_preprocess.py from the original Python version of FociMapper
+ * (https://github.com/jfozard/test_path_analysis).
  *
  * Given a foci image stack and SNT traces of the chromosome axes, it measures the mean intensity
  * in a spheroid around every point of every trace, finds peaks along each trace (as
