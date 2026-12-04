@@ -42,10 +42,13 @@
     }
     return out;
   }
+  // Tick labels: thousands written out ("12,000"), exponents only for very large or tiny values.
+  // (Exponents with no decimals made neighbouring ticks such as 10,000 and 12,000 both read "1e4".)
   function fmt(v) {
     if (v === 0) return '0';
     const a = Math.abs(v);
-    if (a >= 1e4 || a < 1e-2) return v.toExponential(0).replace('e+', 'e');
+    if (a >= 1e7 || a < 1e-3) return v.toExponential(1).replace('e+', 'e').replace('.0e', 'e');
+    if (a >= 1000) return Math.round(v).toLocaleString('en-GB');
     return String(+v.toPrecision(3));
   }
 
@@ -64,6 +67,10 @@
     const xt = o.xticks || ticks(o.x[0], o.x[1], Math.max(2, Math.floor((box.r - box.l) / 70)));
     const yt = o.yticks || (o.ylog ? logTicks(o.y[0], o.y[1]) : ticks(o.y[0], o.y[1], Math.max(2, Math.floor((box.b - box.t) / 36))));
     const xf = o.xfmt || fmt, yf = o.yfmt || fmt;
+    // Widen the left margin to fit the y labels, so they never run into the axis title
+    ctx.font = FONT;
+    const need = Math.ceil(Math.max(0, ...yt.map(v => ctx.measureText(yf(v)).width))) + 26;
+    if (need > box.l) box.l = need;
 
     ctx.lineWidth = 1;
     ctx.strokeStyle = COL.grid;
