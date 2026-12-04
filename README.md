@@ -6,9 +6,9 @@ FociMapper measures foci (e.g. HEI10) along chromosome axes traced in Fiji's SNT
 
 Everything runs in your web browser, on your own computer: there is nothing to install, and your images are never uploaded.
 
-![FociMapper analysing a 3D-SIM HEI10 stack with four traced chromosome axes: input files and options on the left, summary cards, and the traces drawn over the maximum projection with each of the 24 foci marked](screenshots/overview.png)
+![FociMapper analysing a full 3D-SIM HEI10 field, zoomed to one nucleus with five chromosome axes traced in SNT: input files and options on the left, summary cards, and the traces drawn over the maximum projection with each of the 7 foci marked](screenshots/overview.png)
 
-*Screenshots show a real cell: a 3D-SIM HEI10 stack from the Morgan Group with four axes traced in SNT.*
+*Screenshots show real data from the Morgan Group: a full 3D-SIM HEI10 field (2048 × 2048 pixels, 112 slices) with the five chromosome axes of one nucleus traced in SNT. The overlay is zoomed in on that nucleus.*
 
 This is the Morgan Group's browser version of MeioQuant ([jfozard/test_path_analysis](https://github.com/jfozard/test_path_analysis), by John Fozard). It gives the same results as the original Python code; see [Checking the port](#checking-the-port).
 
@@ -65,11 +65,11 @@ The defaults are MeioQuant's. When you change an option after processing, the re
 
 **Hovering links the two.** Point at any position on a plot, or on a trace in the overlay, and the same point is ringed on the overlay. The status bar at the bottom shows its trace, position and intensity.
 
-![Hovering over trace 1's brightest focus in its intensity plot rings the same point on the overlay](screenshots/hover-link.png)
+![Hovering over trace 2's focus rings it on the overlay and marks the same point on trace 2's intensity plot](screenshots/hover-link.png)
 
-![The status bar while hovering: trace 1, point 22 of 532, 0.92 µm along, intensity 21798.9, focus 2](screenshots/hover-status.png)
+![The status bar while hovering: trace 2, point 754 of 1154, 31.70 µm along, intensity 24955.7, focus 1](screenshots/hover-status.png)
 
-![Intensity plots for the four traces, with foci (✕), two screened peaks (●) and each trace's threshold](screenshots/intensity-traces.png)
+![Intensity plots for the five traces, with foci (✕), one screened peak (●) on trace 4, and each trace's threshold](screenshots/intensity-traces.png)
 
 **Detected peak data.** One row per trace, the same columns as MeioQuant's CSV. The table scrolls sideways to show every focus; here it is scrolled to the foci columns:
 
